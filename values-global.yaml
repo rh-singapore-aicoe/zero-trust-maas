@@ -1,0 +1,10 @@
+global:
+  pattern: zero-trust-maas
+  singleArgoCD: true
+  secretLoader:
+    disabled: false
+main:
+  variant: prod
+  multiSourceConfig:
+    enabled: true
+    clusterGroupChartVersion: 0.9.*
