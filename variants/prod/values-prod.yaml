@@ -7,11 +7,22 @@ clusterGroup:
       targetNamespaces: []
     vault:
     zero-trust-maas:
+    openshift-nfd:
+    nvidia-gpu-operator:
   subscriptions:
     eso:
       name: openshift-external-secrets-operator
       namespace: external-secrets-operator
       channel: stable-v1
+    nfd:
+      name: nfd
+      namespace: openshift-nfd
+      channel: stable
+    nvidia-gpu:
+      name: gpu-operator-certified
+      namespace: nvidia-gpu-operator
+      source: certified-operators
+      channel: v26.7
   applications:
     openshift-external-secrets:
       name: openshift-external-secrets
@@ -23,3 +34,11 @@ clusterGroup:
       namespace: vault
       chart: hashicorp-vault
       chartVersion: 0.1.*
+    nfd:
+      name: nfd
+      namespace: openshift-nfd
+      path: charts/nfd
+    nvidia-config:
+      name: nvidia-config
+      namespace: nvidia-gpu-operator
+      path: charts/nvidia-config
