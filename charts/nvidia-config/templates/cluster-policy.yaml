@@ -21,6 +21,11 @@ spec:
     mode: kubevirt
   driver:
     enabled: true
+    # Pinned: the operator v26.7.3 default (595.91.07) predates NVIDIA's fix for RHEL 10's built-in
+    # i2c_core (gpu-driver-container PR #1063). Remove the pin once the default driver includes it.
+    repository: nvcr.io/nvidia
+    image: driver
+    version: "595.112.13"
     useNvidiaDriverCRD: false
     kernelModuleType: open
     upgradePolicy:
