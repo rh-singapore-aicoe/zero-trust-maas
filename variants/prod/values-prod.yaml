@@ -15,6 +15,8 @@ clusterGroup:
       operatorGroup: true
       targetNamespaces:
         - nvidia-gpu-operator
+    llm-serving:
+      operatorGroup: false
   subscriptions:
     eso:
       name: openshift-external-secrets-operator
@@ -48,3 +50,7 @@ clusterGroup:
       name: nvidia-config
       namespace: nvidia-gpu-operator
       path: charts/nvidia-config
+    glm-flash:
+      name: glm-flash
+      namespace: llm-serving
+      path: charts/glm-flash

@@ -1,0 +1,20 @@
+# Host defaults to glm-flash-llm-serving.<apps domain>. On the Fury the router is only reachable
+# through HP's NAT (port 10013 -> 443) from the allowlisted lab egress IP; vLLM enforces the API key.
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: glm-flash
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: glm-flash
+  annotations:
+    haproxy.router.openshift.io/timeout: {{ .Values.route.timeout }}
+spec:
+  to:
+    kind: Service
+    name: glm-flash
+  port:
+    targetPort: http
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
