@@ -32,9 +32,10 @@ spec:
         - --host=0.0.0.0
         - --port=8000
         - --tensor-parallel-size=1
-        - --max-model-len={{ .Values.vllm.maxModelLen }}
+        # int64: Helm treats YAML numbers as floats and prints 1000000 as 1e+06, which vLLM rejects.
+        - --max-model-len={{ .Values.vllm.maxModelLen | int64 }}
         - --gpu-memory-utilization={{ .Values.vllm.gpuMemoryUtilization }}
-        - --max-num-seqs={{ .Values.vllm.maxNumSeqs }}
+        - --max-num-seqs={{ .Values.vllm.maxNumSeqs | int64 }}
         - --kv-cache-dtype=fp8
         - --reasoning-parser=glm45
         - --tool-call-parser=glm47
