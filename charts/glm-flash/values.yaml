@@ -18,12 +18,10 @@ model:
 image: docker.io/vllm/vllm-openai:glm53-flash-arm64-cu130
 
 vllm:
-  maxModelLen: 32768
+  maxModelLen: 1000000 
   gpuMemoryUtilization: "0.92"
-  # Required on a single GPU: the default 1024 seqs x 64 KDA heads overflows CUDA's 65535 grid limit
-  # ("Triton Error [CUDA]: invalid argument" during CUDA graph capture).
   maxNumSeqs: 256
 
 route:
-  # Long reasoning answers can take minutes; the router default (30s) would cut them off.
-  timeout: 10m
+  # 1M token prefill plus long reasoning can take long. increased to 30m. 
+  timeout: 30m
