@@ -1,0 +1,27 @@
+secretStore:
+  name: vault-backend
+  kind: ClusterSecretStore
+
+apiKey:
+  # Loaded into Vault from values-secret.yaml.template (secret "glm-flash", prefix "hub").
+  vaultKey: secret/data/hub/glm-flash
+  property: api_key
+  secretName: glm-flash-api-key
+  refreshInterval: 15m
+
+model:
+  path: /models/GLM-5.3-Flash-NVFP4
+  servedName: glm-5.3-flash
+  pvcName: glm-flash-weights
+  pvcSize: 300Gi
+
+image: docker.io/vllm/vllm-openai:glm53-flash-arm64-cu130
+
+vllm:
+  maxModelLen: 1000000 
+  gpuMemoryUtilization: "0.92"
+  maxNumSeqs: 256
+
+route:
+  # 1M token prefill plus long reasoning can take long. increased to 30m. 
+  timeout: 30m

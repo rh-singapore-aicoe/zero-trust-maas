@@ -1,0 +1,5 @@
+apiVersion: v2
+name: glm-flash
+description: GLM-5.3-Flash (RedHatAI NVFP4) served by vLLM on the Fury GB300, with an API-key protected Route
+type: application
+version: 0.1.0

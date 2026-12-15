@@ -1,0 +1,15 @@
+# Model weights (~185 GiB). Pre-populated once by a download Job; vLLM mounts it read-only.
+# Never let Argo CD delete or prune it: re-downloading is slow and the data is not in Git.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Values.model.pvcName }}
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    argocd.argoproj.io/sync-options: Delete=false,Prune=false
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: lvms-vg1
+  resources:
+    requests:
+      storage: {{ .Values.model.pvcSize }}

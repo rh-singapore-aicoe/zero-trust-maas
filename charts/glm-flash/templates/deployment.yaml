@@ -1,0 +1,94 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: glm-flash
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: glm-flash
+spec:
+  replicas: 1
+  strategy:
+    # One GPU and one RWO volume: the old pod must stop before the new one starts.
+    type: Recreate
+  selector:
+    matchLabels:
+      app: glm-flash
+  template:
+    metadata:
+      labels:
+        app: glm-flash
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: vllm
+        image: {{ .Values.image }}
+        command: ["vllm", "serve"]
+        args:
+        - {{ .Values.model.path }}
+        - --served-model-name={{ .Values.model.servedName }}
+        - --host=0.0.0.0
+        - --port=8000
+        - --tensor-parallel-size=1
+        - --max-model-len={{ .Values.vllm.maxModelLen }}
+        - --gpu-memory-utilization={{ .Values.vllm.gpuMemoryUtilization }}
+        - --max-num-seqs={{ .Values.vllm.maxNumSeqs }}
+        - --kv-cache-dtype=fp8
+        - --reasoning-parser=glm45
+        - --tool-call-parser=glm47
+        - --enable-auto-tool-choice
+        - --no-enable-flashinfer-autotune
+        env:
+        - name: HOME
+          value: /tmp
+        - name: HF_HUB_OFFLINE
+          value: "1"
+        # vLLM requires "Authorization: Bearer <key>" on /v1/* when this is set (/health stays open for probes).
+        - name: VLLM_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: {{ .Values.apiKey.secretName }}
+              key: api_key
+        ports:
+        - name: http
+          containerPort: 8000
+        resources:
+          requests:
+            cpu: "8"
+            memory: 64Gi
+          limits:
+            nvidia.com/gpu: 1
+            memory: 256Gi
+        startupProbe:
+          # Loading ~185 GiB of weights plus CUDA graph warm-up takes ~14 minutes.
+          httpGet:
+            path: /health
+            port: 8000
+          periodSeconds: 10
+          failureThreshold: 180
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          periodSeconds: 10
+        volumeMounts:
+        - name: weights
+          mountPath: /models
+          readOnly: true
+        - name: shm
+          mountPath: /dev/shm
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop: [ALL]
+      volumes:
+      - name: weights
+        persistentVolumeClaim:
+          claimName: {{ .Values.model.pvcName }}
+          readOnly: true
+      - name: shm
+        emptyDir:
+          medium: Memory
+          sizeLimit: 16Gi
