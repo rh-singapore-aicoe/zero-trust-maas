@@ -15,7 +15,7 @@ model:
   pvcName: glm-flash-weights
   pvcSize: 300Gi
 
-image: docker.io/vllm/vllm-openai:glm53-flash-arm64-cu130
+image: registry.redhat.io/rhaii/vllm-cuda-rhel9:3.6.1
 
 vllm:
   maxModelLen: 1000000 
