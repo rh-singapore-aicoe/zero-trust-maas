@@ -17,6 +17,12 @@ clusterGroup:
         - nvidia-gpu-operator
     llm-serving:
       operatorGroup: false
+    cert-manager-operator:
+      operatorGroup: true
+      targetNamespaces: []
+    kuadrant-system:
+      operatorGroup: true
+      targetNamespaces: []
   subscriptions:
     eso:
       name: openshift-external-secrets-operator
@@ -31,6 +37,14 @@ clusterGroup:
       namespace: nvidia-gpu-operator
       source: certified-operators
       channel: v26.7
+    cert-manager:
+      name: openshift-cert-manager-operator
+      namespace: cert-manager-operator
+      channel: stable-v1
+    rhcl:
+      name: rhcl-operator
+      namespace: kuadrant-system
+      channel: stable-1.5
   applications:
     openshift-external-secrets:
       name: openshift-external-secrets
@@ -54,3 +68,7 @@ clusterGroup:
       name: glm-flash
       namespace: llm-serving
       path: charts/glm-flash
+    kuadrant:
+      name: kuadrant
+      namespace: kuadrant-system
+      path: charts/kuadrant
