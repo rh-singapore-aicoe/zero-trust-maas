@@ -1,0 +1,5 @@
+apiVersion: v2
+name: kuadrant
+description: Kuadrant instance for Red Hat Connectivity Link (needed by OpenShift AI llm-d, MaaS and AI Grid)
+type: application
+version: 0.1.0
