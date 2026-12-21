@@ -23,6 +23,9 @@ clusterGroup:
     kuadrant-system:
       operatorGroup: true
       targetNamespaces: []
+    redhat-ods-operator:
+      operatorGroup: true
+      targetNamespaces: []
   subscriptions:
     eso:
       name: openshift-external-secrets-operator
@@ -45,6 +48,10 @@ clusterGroup:
       name: rhcl-operator
       namespace: kuadrant-system
       channel: stable-1.5
+    rhods:
+      name: rhods-operator
+      namespace: redhat-ods-operator
+      channel: stable-3.x
   applications:
     openshift-external-secrets:
       name: openshift-external-secrets
@@ -72,3 +79,7 @@ clusterGroup:
       name: kuadrant
       namespace: kuadrant-system
       path: charts/kuadrant
+    openshift-ai-config:
+      name: openshift-ai-config
+      namespace: redhat-ods-operator
+      path: charts/openshift-ai-config
