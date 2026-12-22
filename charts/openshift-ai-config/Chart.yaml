@@ -1,0 +1,5 @@
+apiVersion: v2
+name: openshift-ai-config
+description: OpenShift AI DataScienceCluster for the Fury (KServe, dashboard, Models-as-a-Service)
+type: application
+version: 0.1.0
