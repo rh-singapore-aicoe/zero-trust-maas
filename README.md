@@ -12,4 +12,8 @@ Converged pattern for working in the Red Hat Singapore AI CoE.
 Architectural design principles are to be articulated with speckit.
 Future refinement will include the use of fullsend.
 
+Operator-facing decisions are recorded as short docs under `docs/`:
 
+- [OpenShift AI takeover](docs/openshift-ai-takeover.md) — OperatorGroup
+  ownership and verification, `trustyai.mcpGuardrailsMode`,
+  `kserve.nim.airGapped` (from #13, tracked in #15).
