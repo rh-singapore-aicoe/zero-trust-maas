@@ -83,3 +83,7 @@ clusterGroup:
       name: openshift-ai-config
       namespace: redhat-ods-operator
       path: charts/openshift-ai-config
+    maas-gateway:
+      name: maas-gateway
+      namespace: openshift-ingress
+      path: charts/maas-gateway
