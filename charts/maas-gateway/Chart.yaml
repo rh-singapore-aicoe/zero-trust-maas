@@ -1,0 +1,5 @@
+apiVersion: v2
+name: maas-gateway
+description: Gateway for OpenShift AI Models-as-a-Service (Praxis runs inside it)
+type: application
+version: 0.1.0
