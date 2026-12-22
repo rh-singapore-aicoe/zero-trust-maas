@@ -10,9 +10,11 @@ page is that record: it documents each decision, its reason, and when to
 revisit it. It is tracked by #15.
 
 This is a lab environment (HPE DGX Fury) with egress only via the HP NAT
-from the allowlisted lab egress IP (see
-`charts/glm-flash/templates/route.yaml`), serving a closed, curated set of
-models behind authenticated Routes.
+from the allowlisted lab egress IP, serving a closed, curated set of
+models behind authenticated Routes; external clients reach those Routes
+through the same NAT from the allowlisted egress IP (see
+`charts/glm-flash/templates/route.yaml`, which documents that inbound
+reachability).
 
 ## 1. OperatorGroup ownership in `redhat-ods-operator` (post-install verification)
 
@@ -32,10 +34,14 @@ done:
 1. Wait for the `prod` clustergroup and the `openshift-ai-config`
    application to be Synced/Healthy (`make argo-healthcheck`).
 2. Confirm exactly one OperatorGroup, named `redhat-ods-operator`
-   (the pattern names OperatorGroups after their namespace) and owned by
-   Argo CD:
+   (the pattern names OperatorGroups after their namespace) and managed
+   by Argo CD. Argo CD does not set `metadata.ownerReferences` on
+   Application-managed resources; it tracks ownership in labels and
+   annotations, so check those instead:
    `oc get operatorgroups -n redhat-ods-operator`
-   `oc get operatorgroup redhat-ods-operator -n redhat-ods-operator -o jsonpath='{.metadata.ownerReferences}'`
+   `oc get operatorgroup redhat-ods-operator -n redhat-ods-operator --show-labels`
+   (`app.kubernetes.io/instance` names the managing Application), or
+   `oc get operatorgroup redhat-ods-operator -n redhat-ods-operator -o jsonpath='{.metadata.annotations.argocd\.argoproj\.io/tracking-id}'`
 3. Confirm the CSV isSucceeded: `oc get csv -n redhat-ods-operator`.
 4. If a second, console-created OperatorGroup appears (any other name),
    delete it — it predates the pattern and is not reconciled by Argo CD:
