@@ -1,0 +1,11 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSModelRef
+metadata:
+  name: {{ .Values.name }}
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    openshift.io/display-name: {{ .Values.model.displayName | quote }}
+spec:
+  modelRef:
+    kind: LLMInferenceService
+    name: {{ .Values.name }}

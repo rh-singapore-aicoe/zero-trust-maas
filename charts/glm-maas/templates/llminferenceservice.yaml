@@ -1,0 +1,46 @@
+apiVersion: serving.kserve.io/v1alpha2
+kind: LLMInferenceService
+metadata:
+  name: {{ .Values.name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    opendatahub.io/dashboard: "true"
+  annotations:
+    openshift.io/display-name: {{ .Values.model.displayName | quote }}
+spec:
+  model:
+    name: {{ .Values.model.name }}
+    uri: {{ .Values.model.uri }}
+  replicas: 1
+  rolloutStrategy:
+    maxSurge: 0
+    maxUnavailable: 1
+  router:
+    route: {}
+    gateway:
+      refs:
+        - name: {{ .Values.gateway.name }}
+          namespace: {{ .Values.gateway.namespace }}
+  template:
+    containers:
+      - name: main
+        env:
+          - name: VLLM_ADDITIONAL_ARGS
+            value: {{ .Values.vllmArgs | quote }}
+          - name: HF_HUB_OFFLINE
+            value: "1"
+        resources:
+          requests:
+            cpu: "8"
+            memory: 64Gi
+            nvidia.com/gpu: "1"
+          limits:
+            memory: 256Gi
+            nvidia.com/gpu: "1"
+        startupProbe:
+          httpGet:
+            path: /health
+            port: 8000
+            scheme: HTTPS
+          periodSeconds: 10
+          failureThreshold: 180

@@ -1,0 +1,26 @@
+name: glm-5-3-flash
+maasNamespace: models-as-a-service
+
+model:
+  name: glm-5.3-flash
+  uri: pvc://glm-flash-weights/GLM-5.3-Flash-NVFP4
+  displayName: GLM-5.3-Flash (NVFP4, Fury GB300)
+
+gateway:
+  name: maas-default-gateway
+  namespace: openshift-ingress
+
+vllmArgs: >-
+  --max-model-len=1000000
+  --gpu-memory-utilization=0.92
+  --max-num-seqs=256
+  --kv-cache-dtype=fp8
+  --reasoning-parser=glm45
+  --tool-call-parser=glm47
+  --enable-auto-tool-choice
+  --no-enable-flashinfer-autotune
+  --enable-force-include-usage
+
+access:
+  group: system:authenticated
+  tokensPerMinute: 200000

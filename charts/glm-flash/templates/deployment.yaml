@@ -6,7 +6,7 @@ metadata:
   labels:
     app: glm-flash
 spec:
-  replicas: 1
+  replicas: {{ .Values.standalone.replicas }}
   strategy:
     # One GPU and one RWO volume: the old pod must stop before the new one starts.
     type: Recreate

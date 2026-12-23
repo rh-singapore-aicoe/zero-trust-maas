@@ -17,6 +17,9 @@ model:
 
 image: registry.redhat.io/rhaii/vllm-cuda-rhel9:3.6.1
 
+standalone:
+  replicas: 0
+
 vllm:
   maxModelLen: 1000000 
   gpuMemoryUtilization: "0.92"
