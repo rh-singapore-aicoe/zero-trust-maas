@@ -9,5 +9,7 @@ spec:
       namespace: {{ .Release.Namespace }}
   subjects:
     groups:
-      - name: {{ .Values.access.group }}
+      {{- range .Values.access.groups }}
+      - name: {{ . }}
+      {{- end }}
     users: []

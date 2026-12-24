@@ -22,5 +22,10 @@ vllmArgs: >-
   --enable-force-include-usage
 
 access:
-  group: system:authenticated
+  managedGroup:
+    name: aicoe-glm-users
+    users: []
+  groups:
+    - aicoe-glm-users
+    - system:cluster-admins
   tokensPerMinute: 200000

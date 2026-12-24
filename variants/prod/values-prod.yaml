@@ -28,6 +28,10 @@ clusterGroup:
     redhat-ods-operator:
       operatorGroup: true
       targetNamespaces: []
+    redhat-ai-gateway-infra:
+      operatorGroup: false
+    models-as-a-service:
+      operatorGroup: false
   subscriptions:
     eso:
       name: openshift-external-secrets-operator

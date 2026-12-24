@@ -1,0 +1,7 @@
+{{- with .Values.access.managedGroup }}
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: {{ .name }}
+users: {{ toYaml (.users | default list) | nindent 2 }}
+{{- end }}

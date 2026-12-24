@@ -6,7 +6,9 @@ metadata:
 spec:
   owner:
     groups:
-      - name: {{ .Values.access.group }}
+      {{- range .Values.access.groups }}
+      - name: {{ . }}
+      {{- end }}
     users: []
   modelRefs:
     - name: {{ .Values.name }}

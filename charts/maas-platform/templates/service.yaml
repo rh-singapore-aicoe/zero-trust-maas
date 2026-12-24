@@ -5,6 +5,8 @@ metadata:
   namespace: {{ .Release.Namespace }}
   labels:
     app: maas-postgres
+  annotations:
+    service.beta.openshift.io/serving-cert-secret-name: {{ .Values.database.service }}-tls
 spec:
   selector:
     app: maas-postgres

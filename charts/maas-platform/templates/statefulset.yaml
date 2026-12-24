@@ -50,10 +50,24 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /var/lib/pgsql/data
+            - name: tls
+              mountPath: /etc/pgtls
+              readOnly: true
+            - name: ssl-config
+              mountPath: /opt/app-root/src/postgresql-cfg
+              readOnly: true
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
               drop: [ALL]
+      volumes:
+        - name: tls
+          secret:
+            secretName: {{ .Values.database.service }}-tls
+            defaultMode: 0640
+        - name: ssl-config
+          configMap:
+            name: maas-postgres-ssl
   volumeClaimTemplates:
     - metadata:
         name: data
