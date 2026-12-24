@@ -1,0 +1,15 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSAuthPolicy
+metadata:
+  name: {{ .Values.name }}-access
+  namespace: {{ .Values.maasNamespace }}
+spec:
+  modelRefs:
+    - name: {{ .Values.name }}
+      namespace: {{ .Release.Namespace }}
+  subjects:
+    groups:
+      {{- range .Values.access.groups }}
+      - name: {{ . }}
+      {{- end }}
+    users: []

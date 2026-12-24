@@ -17,6 +17,8 @@ clusterGroup:
         - nvidia-gpu-operator
     llm-serving:
       operatorGroup: false
+      labels:
+        maas.opendatahub.io/gateway-access: "true"
     cert-manager-operator:
       operatorGroup: true
       targetNamespaces: []
@@ -26,6 +28,10 @@ clusterGroup:
     redhat-ods-operator:
       operatorGroup: true
       targetNamespaces: []
+    redhat-ai-gateway-infra:
+      operatorGroup: false
+    models-as-a-service:
+      operatorGroup: false
   subscriptions:
     eso:
       name: openshift-external-secrets-operator
@@ -87,3 +93,11 @@ clusterGroup:
       name: maas-gateway
       namespace: openshift-ingress
       path: charts/maas-gateway
+    maas-platform:
+      name: maas-platform
+      namespace: redhat-ai-gateway-infra
+      path: charts/maas-platform
+    glm-maas:
+      name: glm-maas
+      namespace: llm-serving
+      path: charts/glm-maas

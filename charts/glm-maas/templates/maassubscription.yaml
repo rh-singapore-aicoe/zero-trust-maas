@@ -1,0 +1,18 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSSubscription
+metadata:
+  name: {{ .Values.name }}-subscription
+  namespace: {{ .Values.maasNamespace }}
+spec:
+  owner:
+    groups:
+      {{- range .Values.access.groups }}
+      - name: {{ . }}
+      {{- end }}
+    users: []
+  modelRefs:
+    - name: {{ .Values.name }}
+      namespace: {{ .Release.Namespace }}
+      tokenRateLimits:
+        - limit: {{ .Values.access.tokensPerMinute }}
+          window: 1m

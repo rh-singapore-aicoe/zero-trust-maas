@@ -1,0 +1,18 @@
+secretStore:
+  name: vault-backend
+  kind: ClusterSecretStore
+
+database:
+  vaultKey: secret/data/hub/maas-db
+  vaultProperty: password
+  user: maas
+  name: maas
+  service: maas-postgres
+  storageClass: lvms-vg1
+  size: 10Gi
+  image: registry.redhat.io/rhel9/postgresql-16@sha256:45c852b2cdd5ee802967cccc18c50dfaec35e080afe5d496c8b1429aa4902b4e
+
+apiRestart:
+  deployment: maas-api
+  image: registry.redhat.io/openshift5/ose-cli-rhel9@sha256:ae01771ab97b9103ee9e553292a748231e91333fdbd96cb2e7f9c0a0bb10de36
+  waitSeconds: 900

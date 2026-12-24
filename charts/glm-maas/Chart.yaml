@@ -1,0 +1,5 @@
+apiVersion: v2
+name: glm-maas
+description: GLM-5.3-Flash served by OpenShift AI (LLMInferenceService) and published through Models-as-a-Service
+type: application
+version: 0.1.0
