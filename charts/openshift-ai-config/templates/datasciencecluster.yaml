@@ -35,6 +35,8 @@ spec:
         managementState: Removed
       modelExpress:
         managementState: Removed
+      # Online NIM model pulls from NGC (nvcr.io) are intentional; rationale
+      # and revisit trigger: docs/openshift-ai-takeover.md
       nim:
         airGapped: false
         managementState: Managed
@@ -58,6 +60,8 @@ spec:
       managementState: Managed
     trustyai:
       managementState: Managed
+      # Lab-scoped serving without a guardrails backend; rationale and
+      # revisit trigger: docs/openshift-ai-takeover.md
       mcpGuardrailsMode: false
       eval:
         lmeval:
